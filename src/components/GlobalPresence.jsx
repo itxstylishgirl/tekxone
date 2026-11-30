@@ -1,13 +1,13 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import pakistanFlag from '../assets/flags/pakistan.svg'
-import saudiArabiaFlag from '../assets/flags/saudi-arabia.svg'
+import germanyFlag from '../assets/flags/germany.svg'
 import uaeFlag from '../assets/flags/uae.svg'
 import unitedKingdomFlag from '../assets/flags/united-kingdom.svg'
 import unitedStatesFlag from '../assets/flags/united-states.svg'
 
 const locations = [
   ['Pakistan', 'HQ · Lahore', pakistanFlag],
-  ['Saudi Arabia', 'Region', saudiArabiaFlag],
+  ['Germany', 'Region', germanyFlag],
   ['UAE', 'Region', uaeFlag],
   ['United Kingdom', 'Region', unitedKingdomFlag],
   ['United States', 'Region', unitedStatesFlag],

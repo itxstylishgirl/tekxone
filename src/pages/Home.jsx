@@ -6,7 +6,7 @@ import Reveal from '../components/Reveal'
 import ServiceCard from '../components/ServiceCard'
 import BackgroundVideo from '../components/BackgroundVideo'
 import TypewriterHeading from '../components/TypewriterHeading'
-import ProcessList from '../components/ProcessList'
+import HomeProcess from '../components/HomeProcess'
 import GlobalPresence from '../components/GlobalPresence'
 import TechnologyShowcase from '../components/TechnologyShowcase'
 import SolutionsShowcase from '../components/SolutionsShowcase'
@@ -78,9 +78,9 @@ export default function Home() {
         <div className="hero-copy">
           <span className="eyebrow"><span className="status-dot" /> Digital ideas, made real</span>
           <TypewriterHeading aria-label="Build what’s next. Better.">
-            Build what’s
+            Build What’s
             <br />
-            <span className="gradient-text">next. Better.</span>
+            <span className="gradient-text">Next . Better.</span>
           </TypewriterHeading>
           <div className="rotating-headline" aria-live="polite">
             <span className="headline-label">We create</span>
@@ -126,7 +126,7 @@ export default function Home() {
 
       <TechnologyShowcase />
 
-      <ProcessList />
+      <HomeProcess />
       <GlobalPresence />
 
       <section className="stats-band" ref={statsRef}>
