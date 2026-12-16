@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 
 export default function BookingModal({ service, onClose }) {
   const [status, setStatus] = useState('')
-  const [isSubmitting, setIsSubmitting] = useState(false)
   useEffect(() => {
     const previous = document.body.style.overflow
     document.body.style.overflow = 'hidden'
@@ -11,41 +10,28 @@ export default function BookingModal({ service, onClose }) {
     return () => { document.body.style.overflow = previous; window.removeEventListener('keydown', onKey) }
   }, [onClose])
 
-  async function submit(event) {
+  function submit(event) {
     event.preventDefault()
     const form = event.currentTarget
     const values = Object.fromEntries(new FormData(form).entries())
-    const apiUrl = import.meta.env.VITE_BOOKING_API_URL?.replace(/\/+$/, '')
-    if (!apiUrl) {
-      setStatus('Direct email delivery is not configured. Please try again later.')
-      return
-    }
+    const subject = `Service booking: ${service.title}`
+    const body = [
+      'New service booking request',
+      '',
+      `Service: ${service.title}`,
+      `Category: ${service.category}`,
+      `Name: ${values.clientName}`,
+      `Email: ${values.email}`,
+      `Phone: ${values.phone || 'Not provided'}`,
+      `Company: ${values.company || 'Not provided'}`,
+      `Estimated budget: ${values.budget || 'Not provided'}`,
+      '',
+      'Project description:',
+      values.description,
+    ].join('\n')
 
-    setIsSubmitting(true)
-    setStatus('Sending your booking request...')
-    try {
-      const response = await fetch(`${apiUrl}/api/bookings`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          clientName: values.clientName,
-          email: values.email,
-          phone: values.phone,
-          company: values.company,
-          budget: values.budget,
-          description: values.description,
-          service: service.title,
-          category: service.category,
-        }),
-      })
-      const result = await response.json()
-      if (!response.ok) throw new Error(result.error || 'The booking could not be sent.')
-      setStatus('Booking sent successfully. We’ll be in touch soon.')
-    } catch (error) {
-      setStatus(`Booking could not be sent: ${error.message}`)
-    } finally {
-      setIsSubmitting(false)
-    }
+    setStatus('Opening your email app with the booking details. Please review and send the draft.')
+    window.location.href = `mailto:teamtekxoneaaaa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
   }
 
   return (
@@ -64,7 +50,7 @@ export default function BookingModal({ service, onClose }) {
           <label>Estimated budget<select name="budget" defaultValue=""><option value="" disabled>Select a range</option><option>Under $2,500</option><option>$2,500–$10,000</option><option>$10,000–$25,000</option><option>$25,000+</option><option>Let’s discuss</option></select></label>
           <label className="field-full">Project description<textarea name="description" rows="4" required minLength="10" maxLength="3000" placeholder="What are you looking to build?" /></label>
           {status && <div className="form-message field-full" role="status"><p>{status}</p></div>}
-          <button className="button button-primary field-full" type="submit" disabled={isSubmitting}>{isSubmitting ? 'Sending...' : 'Send booking request'} <span>↗</span></button>
+          <button className="button button-primary field-full" type="submit">Open email draft <span>↗</span></button>
         </form>
       </section>
     </div>

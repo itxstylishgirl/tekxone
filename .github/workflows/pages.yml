@@ -35,7 +35,6 @@ jobs:
         env:
           GITHUB_PAGES: 'true'
           VITE_WHATSAPP_NUMBER: ${{ vars.VITE_WHATSAPP_NUMBER }}
-          VITE_BOOKING_API_URL: ${{ vars.VITE_BOOKING_API_URL }}
       - name: Add SPA route fallback
         run: cp dist/index.html dist/404.html
       - name: Upload Pages artifact
