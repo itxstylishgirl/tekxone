@@ -50,7 +50,7 @@ export default function BookingModal({ service, onClose }) {
           <label>Estimated budget<select name="budget" defaultValue=""><option value="" disabled>Select a range</option><option>Under $2,500</option><option>$2,500–$10,000</option><option>$10,000–$25,000</option><option>$25,000+</option><option>Let’s discuss</option></select></label>
           <label className="field-full">Project description<textarea name="description" rows="4" required minLength="10" maxLength="3000" placeholder="What are you looking to build?" /></label>
           {status && <div className="form-message field-full" role="status"><p>{status}</p></div>}
-          <button className="button button-primary field-full" type="submit">Open email draft <span>↗</span></button>
+          <button className="button button-primary field-full" type="submit">Book Services <span>↗</span></button>
         </form>
       </section>
     </div>
