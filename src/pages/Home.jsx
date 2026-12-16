@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useServices } from '../lib/ServicesContext'
+import { categories } from '../lib/services'
 import Reveal from '../components/Reveal'
 import ServiceCard from '../components/ServiceCard'
 import BackgroundVideo from '../components/BackgroundVideo'
@@ -11,14 +12,16 @@ import GlobalPresence from '../components/GlobalPresence'
 import TechnologyShowcase from '../components/TechnologyShowcase'
 import SolutionsShowcase from '../components/SolutionsShowcase'
 
-const NeuralScene = lazy(() => import('../components/NeuralScene'))
 const headlines = ['AI-Driven Web Solutions', 'Next-Gen Software', 'Intelligent Automation']
+const NeuralScene = lazy(() => import('../components/NeuralScene'))
 
 export default function Home() {
   const [headlineIndex, setHeadlineIndex] = useState(0)
+  const [activeServiceCategory, setActiveServiceCategory] = useState('AI Automation')
   const [showNeuralScene, setShowNeuralScene] = useState(false)
   const statsRef = useRef(null)
   const { services, openBooking } = useServices()
+  const visibleServices = services.filter((service) => activeServiceCategory === 'All' || service.category === activeServiceCategory)
 
   useEffect(() => {
     // Let the first screen paint before downloading and mounting the optional WebGL scene.
@@ -117,8 +120,23 @@ export default function Home() {
             <Reveal><span className="eyebrow">Our expertise</span><h2>One team. <span>More possibilities.</span></h2></Reveal>
             {/* <Reveal delay={0.1}><p>From the first idea to the final launch, we make technology work for you.</p></Reveal> */}
           </div>
-          <div className="service-cards home-services">
-            {services.slice(0, 3).map((service, index) => <ServiceCard key={service._id} service={service} index={index} onBook={openBooking} />)}
+          <div className="filter-tabs home-service-filters" role="tablist" aria-label="Filter homepage services">
+            {['All', ...categories].map((category) => (
+              <button
+                key={category}
+                className={`filter-tab${activeServiceCategory === category ? ' active' : ''}`}
+                type="button"
+                role="tab"
+                aria-selected={activeServiceCategory === category}
+                aria-controls="home-services-panel"
+                onClick={() => setActiveServiceCategory(category)}
+              >
+                {category}
+              </button>
+            ))}
+          </div>
+          <div className="service-cards home-services" id="home-services-panel" role="tabpanel" aria-label={`${activeServiceCategory} services`}>
+            {visibleServices.map((service, index) => <ServiceCard key={service._id} service={service} index={index} onBook={openBooking} />)}
           </div>
           {/* <div className="section-link-row"><span>From first spark to full scale.</span><Link className="text-link" to="/services">View all services <span>→</span></Link></div> */}
         </div>

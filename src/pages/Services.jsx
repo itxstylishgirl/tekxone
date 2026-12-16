@@ -47,7 +47,7 @@ export default function Services() {
         <Suspense fallback={<div className="page-scene services-hero-scene scene-placeholder" aria-hidden="true" />}>
           <ServicesScene />
         </Suspense>
-        <div className="hero-aside"><span>01 — 06</span><span>Our capabilities</span><div className="aside-line" /></div>
+        <div className="hero-aside"><span>01 — 07</span><span>Our capabilities</span><div className="aside-line" /></div>
       </section>
       <section className="services-list-section services-cards-only">
         <div className="page-shell">

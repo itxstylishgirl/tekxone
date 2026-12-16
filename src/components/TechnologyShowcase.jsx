@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import BackgroundVideo from './BackgroundVideo'
 import figmaIcon from 'simple-icons/icons/figma.svg'
 import reactIcon from 'simple-icons/icons/react.svg'
 import angularIcon from 'simple-icons/icons/angular.svg'
@@ -24,7 +25,6 @@ import awsIcon from '../assets/aws.svg'
 import dockerIcon from 'simple-icons/icons/docker.svg'
 import kubernetesIcon from 'simple-icons/icons/kubernetes.svg'
 import terraformIcon from 'simple-icons/icons/terraform.svg'
-import deviceShowcase from '../assets/device-showcase.svg'
 
 const technologyCategories = [
   {
@@ -94,13 +94,7 @@ export default function TechnologyShowcase() {
         <div className="technology-layout">
           <figure className="technology-visual">
             <span className="technology-visual-glow" aria-hidden="true" />
-            <motion.img
-              className="technology-device-art"
-              src={deviceShowcase}
-              alt="A web experience displayed on a laptop and two smartphones"
-              animate={reduceMotion ? undefined : { y: [0, -9, 0] }}
-              transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
-            />
+            <BackgroundVideo className="technology-device-art" source={`${import.meta.env.BASE_URL}vids.mp4`} />
             <motion.span
               className="technology-os-badge technology-ios-badge"
               animate={reduceMotion ? undefined : { y: [0, -5, 0] }}

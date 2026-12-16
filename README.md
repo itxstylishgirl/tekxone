@@ -1,6 +1,6 @@
 # tekxone
 
-A React + Vite agency website with an interactive Three.js neural hero, a static service catalog, and WhatsApp-based service orders. No database or backend server is used.
+A React + Vite agency website with an interactive Three.js neural hero, a static service catalog, and an SMTP-backed API for service bookings.
 
 ## Run locally
 
@@ -10,21 +10,29 @@ A React + Vite agency website with an interactive Three.js neural hero, a static
    npm install
    ```
 
-2. Set `VITE_WHATSAPP_NUMBER` in `.env` to the business WhatsApp number in international format using digits only (country code included, no `+`, spaces, or dashes). The provided `.env.example` is prefilled with the tekxone number.
+2. Copy `.env.example` to `.env`. Set `VITE_WHATSAPP_NUMBER` to the business WhatsApp number in international format using digits only (country code included, no `+`, spaces, or dashes). Set `VITE_BOOKING_API_URL` to `http://localhost:3000`.
 
-3. Start the website:
+3. Copy `server/.env.example` to `server/.env` and add SMTP credentials. For Gmail, use an App Password from the sending account; never use its normal password. Keep the credentials private.
+
+4. Start the API and website in separate terminals:
+
+   ```sh
+   npm start
+   ```
 
    ```sh
    npm run dev
    ```
 
-Vite runs at `http://localhost:5173`. Service and contact forms open WhatsApp with a prefilled message; the customer sends the message from WhatsApp to place the order. The service list is maintained in `src/lib/services.js`.
+The website runs at `http://localhost:5173`. Service bookings are sent directly to `teamtekxoneaaaa@gmail.com`; contact forms use WhatsApp. The service list is maintained in `src/lib/services.js`.
 
 ## Production
 
-Set `VITE_WHATSAPP_NUMBER` in the deployment environment before building with `npm run build`, then host the generated `dist/` directory. Orders are sent directly to WhatsApp and are not stored by the website.
+Deploy the booking API to Render using the included `render.yaml` Blueprint. Configure `FRONTEND_ORIGINS` to the exact website origin, and set `SMTP_USER` and `SMTP_PASSWORD` in Render's environment settings. For Gmail, use an App Password. Do not put SMTP credentials in frontend variables or source control.
 
-The GitHub Actions workflow deploys the site to GitHub Pages when changes are pushed to `main`. Add `VITE_WHATSAPP_NUMBER` as a repository Actions variable under **Settings → Secrets and variables → Actions → Variables**.
+After Render deploys the API, add its base URL (without a path) as the `VITE_BOOKING_API_URL` repository Actions variable. Add `VITE_WHATSAPP_NUMBER` there too, then rerun the GitHub Pages workflow or push a change. GitHub Pages hosts the website; Render runs the email API.
+
+Bookings are sent by the SMTP account to the configured recipient, with the customer's email set as Reply-To. The API does not store submissions.
 
 ## Checks
 

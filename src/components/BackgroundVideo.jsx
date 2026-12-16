@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 
-const videoSource = 'https://videos.pexels.com/video-files/32399073/13820342_2560_1440_30fps.mp4'
+const defaultVideoSource = 'https://videos.pexels.com/video-files/32399073/13820342_2560_1440_30fps.mp4'
 
-export default function BackgroundVideo({ className }) {
+export default function BackgroundVideo({ className, source = defaultVideoSource }) {
   const videoRef = useRef(null)
 
   useEffect(() => {
@@ -11,8 +11,8 @@ export default function BackgroundVideo({ className }) {
 
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
-        if (!video.hasAttribute('src')) {
-          video.src = videoSource
+        if (video.getAttribute('src') !== source) {
+          video.src = source
           video.load()
         }
         video.play().catch((error) => {
@@ -29,7 +29,7 @@ export default function BackgroundVideo({ className }) {
       observer.disconnect()
       video.pause()
     }
-  }, [])
+  }, [source])
 
   return (
     <video ref={videoRef} className={className} muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1} />
